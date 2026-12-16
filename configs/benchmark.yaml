@@ -11,6 +11,8 @@ judge:
   model: llama3.2:3b                 # modelo juez de TruLens (uno mayor suele puntuar mejor)
 
 data:
+  documents: ./data/raw              # carpeta con los PDF
+  extensions: [".pdf"]
   questions: ./data/eval/preguntas_evaluacion.txt
   block_size: 20000                  # caracteres por bloque antes del parser (evita el timeout de NLTK)
 
