@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chunking-benchmark"
+version = "0.1.0"
+description = "Benchmark de estrategias de chunking para RAG: fixed, sentence window y auto-merging"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "llama-index-core",
+    "llama-index-llms-ollama",
+    "llama-index-embeddings-ollama",
+    "trulens-core",
+    "trulens-apps-llamaindex",
+    "trulens-providers-litellm",
+    "trulens-dashboard",
+    "pyyaml",
+    "python-dotenv",
+    "tqdm",
+    "numpy",
+    "pandas",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

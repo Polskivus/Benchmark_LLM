@@ -1,0 +1,21 @@
+# Entorno y secretos
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Datos pesados y regenerables
+data/raw/*
+indexes/*
+!data/raw/.gitkeep
+!indexes/.gitkeep
+
+# Base de datos de TruLens
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
