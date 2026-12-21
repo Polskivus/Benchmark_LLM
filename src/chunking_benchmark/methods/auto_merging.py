@@ -25,8 +25,10 @@ def build_index(cfg: dict, forzar: bool = False) -> VectorStoreIndex:
     def crear_nodos():
         parser = HierarchicalNodeParser.from_defaults(chunk_sizes=p["chunk_sizes"])
         todos = parser.get_nodes_from_documents(cargar_documentos(cfg))
-        # Todos los niveles al docstore (necesario para fusionar); Solo las hojas se embeden.
-        return construir_o_cargar(cfg, NOMBRE, p, crear_nodos, forzar)
+        # Todos los niveles al docstore (necesario para fusionar); solo las hojas se embeben.
+        return todos, get_leaf_nodes(todos)
+
+    return construir_o_cargar(cfg, NOMBRE, p, crear_nodos, forzar)
 
 def get_query_engine(cfg: dict, index: VectorStoreIndex = None, verbose: bool = None):
     """verbose=True imprime "Merging N nodes into parent node" cada vez que se fusiona.
