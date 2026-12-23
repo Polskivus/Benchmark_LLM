@@ -9,6 +9,7 @@ __pycache__/
 
 # Datos pesados y regenerables
 data/raw/*
+data/escaneados/*
 indexes/*
 !data/raw/.gitkeep
 !indexes/.gitkeep
